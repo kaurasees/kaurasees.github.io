@@ -56,7 +56,7 @@ const folder = (s, i) => `<div class="fold" style="--i:${i}"><div class="lay" st
   <picture><source media="(max-width: 759px)" srcset="images/folder-${i + 1}-phone.webp"><img class="fi" src="images/folder-${i + 1}-computer.webp" alt=""></picture>
   <span class="tl" aria-hidden="true">${s.name}<small>${safe(DETAIL[s.id])}</small></span><a class="hit" href="#${s.id}" aria-label="Open ${s.name}"></a>${TUCKED_IN[s.id] ? TUCKED_IN[s.id]() : ''}</div></div>`;
 
-const topLinks = () => `${link(CONTENT.linkedin, 'LinkedIn')}<a href="resume.html">Resume PDF</a>`;
+const topLinks = () => `${link(CONTENT.linkedin, 'LinkedIn')}<a href="Asees-Kaur-Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>`;
 
 // One piece per letter, so each can move. Screen readers get the whole word instead
 const spell = (text) => `<span class="sr">${safe(text)}</span><span class="letters" aria-hidden="true">${[...text].map((ch) => (ch === ' ' ? ' ' : `<span>${safe(ch)}</span>`)).join('')}</span>`;

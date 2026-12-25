@@ -24,7 +24,7 @@ a{color:inherit;text-underline-offset:.2em}
 .page{width:210mm;max-width:100%;min-height:295mm;margin:0 auto 40px;padding:8mm 14mm 5mm;background:#fff}
 header{text-align:center}
 h1{font:400 24pt/1.1 'Prata',serif;color:#4B3636}
-header p{margin-top:1.2mm;color:#6B5350}
+header p{margin-top:1.2mm;color:#6B5350;white-space:nowrap}header i{font-style:normal}
 /* each section: a title sitting on a line that runs across the page */
 h2{margin:3.3mm 0 1.6mm;padding-bottom:.7mm;border-bottom:.8pt solid #CD9D9D;font:400 11.5pt/1.2 'Prata',serif;color:#7A4A4E}
 .item{margin-bottom:1.75mm;break-inside:avoid}.item:last-child{margin-bottom:0}
@@ -35,7 +35,7 @@ h3{font-size:9.5pt;font-weight:700}
 li{list-style:disc;margin-left:4.5mm}li::marker{color:#B07F88}
 .skills ul{columns:2;column-gap:8mm}.skills li{break-inside:avoid}
 @media print{body{background:#fff}.bar{display:none}.page{margin:0}}
-@media screen and (max-width:640px){body{font-size:15px}.bar{padding:10px 20px}.page{padding:28px 20px 36px;min-height:0}h1{font-size:34px}h2{font-size:20px;margin:28px 0 12px;padding-bottom:6px}h3{font-size:16px}.item{margin-bottom:20px}.top{gap:16px}.skills ul{columns:1}li{margin:4px 0 0 18px}}
+@media screen and (max-width:640px){body{font-size:15px}.bar{padding:10px 20px}.page{padding:28px 20px 36px;min-height:0}h1{font-size:34px}header p{font-size:min(3.1vw,15px)}header span{display:block;font-size:15px}header i{display:none}h2{font-size:20px;margin:28px 0 12px;padding-bottom:6px}h3{font-size:16px}.item{margin-bottom:20px}.top{gap:16px}.skills ul{columns:1}li{margin:4px 0 0 18px}}
 </style>
 </head>
 <body>
@@ -46,12 +46,13 @@ li{list-style:disc;margin-left:4.5mm}li::marker{color:#B07F88}
 // The resume reads the same content.js as the website, so you only change words once.
 const safe = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const dates = (t) => safe(t).replace(' to now', ' – Present').replace(' to ', ' – ');
+const web = (url) => `<a href="${safe(url)}">${safe(url.replace(/^https:\/\/(www\.)?|\/$/g, ''))}</a>`;
 const bullets = (list) => `<ul>${list.map((x) => `<li>${safe(x)}</li>`).join('')}</ul>`;
 const item = (x) => `<div class="item"><div class="top"><h3>${safe(x.title)}</h3><span class="when">${dates(x.when)}</span></div><p class="org">${[x.place, x.where].filter(Boolean).map(safe).join(' | ')}</p>${bullets(x.points)}</div>`;
 const part = (name, inside) => `<section><h2>${name}</h2>${inside}</section>`;
 const items = (name, list) => (list.length ? part(name, list.map(item).join('')) : '');
 // The same section order as the original resume. Projects appears once there is one.
-document.getElementById('page').innerHTML = `<header><h1>${safe(CONTENT.name)}</h1><p>Sydney NSW | <a href="${safe(CONTENT.linkedin)}">${safe(CONTENT.linkedin.replace(/^https:\/\/(www\.)?|\/$/g, ''))}</a></p></header>`
+document.getElementById('page').innerHTML = `<header><h1>${safe(CONTENT.name)}</h1><p><span>Sydney NSW</span><i> | </i>${web(CONTENT.website)} | ${web(CONTENT.linkedin)}</p></header>`
   + items('Education', [...CONTENT.education].reverse())
   + part('Career related skills', `<div class="skills">${bullets(CONTENT.resumeSkills)}</div>`)
   + items('Projects', CONTENT.projects)

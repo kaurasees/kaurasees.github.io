@@ -6,6 +6,7 @@ const CONTENT = {
   name: "Asees Kaur",
   degree: "Actuarial Studies and Commerce, UNSW Sydney",
   lookingFor: "Finishing at UNSW Sydney in 2029, and looking for internships in data analytics.",
+  website: "https://kaurasees.github.io/",
   linkedin: "https://www.linkedin.com/in/asees-kaur-899bab37b/",
 
   about: {
