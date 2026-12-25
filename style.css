@@ -1,0 +1,213 @@
+/* How the site looks. Words live in content.js.
+   Main colours: chocolate #4B3636, soft pink #E3C4BF, off-white #ECE7E0, dusty rose #CD9D9D */
+@font-face{font-family:'Prata';src:url(fonts/prata.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter Tight';src:url(fonts/inter-tight.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Pinyon Script';src:url(fonts/pinyon-script.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(fonts/playfair-italic.woff2) format('woff2');font-style:italic;font-weight:400 500;font-display:swap}
+@font-face{font-family:'Courier Prime';src:url(fonts/courier-prime.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Courier Prime';src:url(fonts/courier-prime-bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Nothing You Could Do';src:url(fonts/nothing-you-could-do.woff2) format('woff2');font-weight:400;font-display:swap}
+/* only for the film titles on the television */
+@font-face{font-family:'Gloock';src:url(fonts/gloock.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'La Belle Aurore';src:url(fonts/la-belle-aurore.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Bangers';src:url(fonts/bangers.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Limelight';src:url(fonts/limelight.woff2) format('woff2');font-display:swap}
+body{margin:0;background:#4B3636}
+.desk,.layer{--u:calc(100vw/1280);font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.desk{
+  /* --u (set below) is the unit everything is measured in, so the page scales with the window */
+  --pitch:190;--first:244;background:#4B3636;color:#332424}
+:where(.desk,.layer) :where(p,h1,h2,h3,ul){margin:0;padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:#A4596E}
+:focus-visible{outline:2px solid #C98F98;outline-offset:3px}
+
+.cover{position:relative;height:calc((var(--first) + var(--pitch)*5 + 270)*var(--u));overflow:clip}
+.o{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));transform:rotate(var(--r,0deg))}
+.pola{box-sizing:border-box;padding:calc(var(--w)*.062*var(--u)) calc(var(--w)*.062*var(--u)) calc(var(--w)*.21*var(--u));background:linear-gradient(160deg,#FBF9F4,#ECE7DE);box-shadow:0 1px 1px rgba(20,12,8,.3),0 calc(3*var(--u)) calc(5*var(--u)) rgba(20,12,8,.28),0 calc(12*var(--u)) calc(20*var(--u)) rgba(20,12,8,.22);border-radius:2px}
+.ph{aspect-ratio:1/1.06;overflow:hidden;box-shadow:inset 0 0 3px rgba(0,0,0,.4)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.fold{position:absolute;left:0;right:0;top:calc((var(--first) - 130 + var(--i)*var(--pitch))*var(--u));height:calc(460*var(--u));pointer-events:none;transition:transform .16s cubic-bezier(.3,1.5,.5,1)}
+.fold .fi{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.hit{position:absolute;inset:0;pointer-events:auto;clip-path:var(--hd)}
+.tl{position:absolute;top:calc(66*var(--u));left:calc(var(--t)*var(--u));font:400 calc(31*var(--u))/1.35 'Prata','Playfair Display',serif;letter-spacing:-.005em;white-space:nowrap}
+
+/* tabs: a quick lift under the cursor, a short press on click */
+@media(hover:hover){.fold:has(.hit:hover){transform:translateY(calc(-9*var(--u)))}}
+.fold:has(.hit:active){transform:translateY(calc(-2*var(--u)));transition-duration:.06s}
+.fold:has(:focus-visible) .tl{outline:2px solid currentColor;outline-offset:5px}
+.tape{overflow:hidden;font-weight:700;height:calc(40*var(--u));background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 22%,rgba(60,20,20,.06) 60%,rgba(60,20,20,.2)),#D9A3AB;box-shadow:0 calc(3*var(--u)) calc(6*var(--u)) rgba(20,12,8,.35);font-family:'Courier Prime','Courier New',monospace;font-size:calc(17*var(--u));line-height:calc(40*var(--u));letter-spacing:.06em;color:#2B1B1B;white-space:nowrap}
+.end{position:absolute;left:calc(44*var(--u));right:calc(100*var(--u));top:calc(270*var(--u));font-size:max(15px,calc(19*var(--u)));line-height:1.35;pointer-events:auto}
+.end p{max-width:34em}
+.in{position:relative;min-height:calc(100vh - 212*var(--u));box-sizing:border-box;padding:calc(58*var(--u)) calc(34*var(--u)) calc(90*var(--u));background:#ECE7E0}
+.hi{display:grid;grid-template-columns:calc(362*var(--u)) 1fr;gap:calc(48*var(--u));align-items:center;padding:0 calc(50*var(--u)) calc(66*var(--u)) calc(10*var(--u))}
+.frame{position:relative;padding:calc(19*var(--u));background:linear-gradient(150deg,#F3CFCF,#E9BEC1);transform:rotate(-7deg);box-shadow:0 1px 2px rgba(60,30,20,.3),0 calc(8*var(--u)) calc(16*var(--u)) rgba(60,30,20,.2)}
+.frame>img:first-child{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.frame .bd{position:absolute;right:7%;top:calc(-96*var(--u));width:42%;transform:rotate(9deg)}
+.say h2{font:400 2.15em/1 'Prata',serif;letter-spacing:-.02em;margin-bottom:.55em}.say h2 span{font:400 1.75em/.8 'Pinyon Script',cursive;letter-spacing:0;color:#7A4A4E;white-space:nowrap}
+.say{font-size:1.06em}
+.say p{margin-bottom:1.25em;text-wrap:pretty;max-width:46em}
+.say .con{margin:0;font-size:.86em;line-height:1.25;color:#7B6462}
+.con span{display:block;font-weight:600}
+.con a{display:inline-block;padding:4px 0}
+.grid{display:grid;grid-template-columns:calc(376*var(--u)) 1fr;row-gap:calc(10*var(--u));position:relative;z-index:2}
+.gh{font-size:.95em;font-weight:700;letter-spacing:-.045em;text-transform:uppercase}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.3em calc(44*var(--u))}
+.sp{margin-top:calc(44*var(--u))!important}
+.big{font:400 1.7em/1.2 'Prata',serif;letter-spacing:-.01em;color:#7A4A4E;margin-bottom:.15em!important}
+.pl li{padding:.06em 0}em{font:italic 400 .98em/1.3 'Playfair Display',serif;letter-spacing:0;color:#7B6462}
+/* My top 4 favourite movies: everything sits on one centre line */
+.off{margin-top:calc(6*var(--u));padding-top:calc(48*var(--u));border-top:2px solid #CD9D9D;text-align:center}
+.label{font-size:.86em;font-weight:600;color:#7B6462}
+.off>h2{margin-top:.2em;font:400 2.15em/1.1 'Prata',serif;letter-spacing:-.02em}
+.lead{margin-top:.7em!important;font-size:1.06em}
+.tvrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;margin-top:calc(34*var(--u))}
+.tvrow .buddy{grid-column:1;justify-self:end;margin-right:calc(16*var(--u))}
+.picks{display:flex;justify-content:center;gap:calc(34*var(--u));margin-top:calc(26*var(--u))}
+.picks button{min-height:44px;white-space:nowrap;color:#7B6462;text-decoration:underline transparent 2px;text-underline-offset:.4em;transition:color .16s}
+.picks button:hover{color:#A4596E}.picks button[aria-pressed=true]{color:#332424;font-weight:700;text-decoration-color:#CD9D9D}
+.tv{grid-column:2;position:relative;width:min(calc(440*var(--u)),78vh);container-type:inline-size;filter:drop-shadow(0 8px 12px rgba(50,30,20,.3))}
+.tv>img{position:relative;display:block;width:100%}
+.scr{position:absolute;left:7.5%;top:8%;width:66%;height:76%;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 45% 40%,#7A5560,#2A1B1D 78%);color:#F9E6E2;font:400 7cqw/1.15 'Prata',serif}
+.scr::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px)}
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:relative;max-width:88%}.cap b{display:block;font-weight:400}
+.cap small{display:block;margin-top:.8em;font:400 max(11px,3cqw)/1.3 'Inter Tight',Arial,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;color:#F9E6E2}
+/* with a picture, the title sits along the bottom of the screen on a soft shadow */
+.cap.over{position:absolute;inset:auto 0 0;max-width:none;padding:9cqw 5% 4.5cqw;background:linear-gradient(transparent,rgba(20,10,10,.82) 62%)}
+/* lettering for each film, used only on the television */
+.film-knives-out b{font:400 9.6cqw/1 'Gloock',serif;letter-spacing:-.02em;color:#F4E9DC}
+.film-little-women b{font:400 9.6cqw/1.15 'La Belle Aurore',cursive;color:#F8DDD8}
+.film-superman b{font:400 13cqw/1 'Bangers',Impact,sans-serif;letter-spacing:.03em;color:#FFD94A;text-shadow:.045em .045em 0 #B3202A}
+.film-the-great-gatsby b{font:400 7.4cqw/1.15 'Limelight',serif;letter-spacing:.02em;color:#E9C77B}
+.rows{max-width:calc(1080*var(--u));margin:calc(14*var(--u)) auto 0}
+.row{display:grid;grid-template-columns:calc(330*var(--u)) 1fr;padding:0 0 calc(44*var(--u))}
+.when{font:400 .92em/1.4 'Courier Prime',monospace;letter-spacing:-.02em;color:#7B6462;padding-top:.3em}
+.row h3{font:400 1.5em/1.2 'Prata',serif;letter-spacing:-.01em}
+.org{font:italic 400 1.08em/1.35 'Playfair Display',serif;letter-spacing:0;color:#7B6462;margin:.15em 0 .55em!important}
+.roles{max-width:calc(760*var(--u))}
+.role{padding:calc(30*var(--u)) 0;border-top:1px solid #D9BDB9}.role:first-child{padding-top:0;border-top:0}
+.role h2{font:400 1.5em/1.2 'Prata',serif;letter-spacing:-.01em}
+.firm{font-weight:600;margin:.2em 0 .1em!important}
+.meta{color:#7B6462;font-size:.92em}
+.role ul{margin-top:.6em}
+.role li{margin-bottom:.25em}
+.row li,.role li{position:relative;padding:.1em 0 .1em 1.2em}
+.row li::before,.role li::before{content:'–';position:absolute;left:0;color:#B07F88}
+.uc{display:grid;grid-template-columns:auto 1fr;gap:calc(90*var(--u));align-items:center;padding:calc(20*var(--u)) calc(110*var(--u)) calc(110*var(--u))}
+.big1{width:calc(330*var(--u))}
+/* the quokka: 16 small drawings side by side in one picture, shown one after another */
+.quokka{width:100%;aspect-ratio:1;overflow:hidden}
+.quokka img{display:block;height:100%;width:1600%;max-width:none;animation:hammer 1.9s steps(16) infinite}
+/* the small quokkas have their own space beside the words, so they never cover any */
+.buddy{width:calc(150*var(--u))}.buddy .quokka img{animation-duration:3.6s}
+.experience,.volunteering{display:grid;grid-template-columns:calc(332*var(--u)) minmax(0,1fr);column-gap:calc(44*var(--u));align-items:start}
+.education .buddy{margin:calc(10*var(--u)) 0 0 calc(66*var(--u))}
+.skills .buddy{margin-top:calc(20*var(--u))}
+@keyframes hammer{to{transform:translateX(-100%)}}
+.rose{font:400 calc(76*var(--u))/1.08 'Prata',serif;letter-spacing:-.02em;color:#A9676F;margin-bottom:.35em!important}
+.uc p{max-width:24em;font-size:1.1em}
+.wide{position:absolute;left:-3%;width:106%;bottom:calc(54*var(--u));transform:rotate(-1.4deg)}
+.todo{color:#7B6462}
+
+/* ---------- front page ---------- */
+.word{position:absolute;left:calc(38*var(--u));top:calc(34*var(--u));font:400 calc(89*var(--u))/1.15 'Prata','Playfair Display',serif;letter-spacing:-.012em;color:#E3C4BF;white-space:nowrap}
+.who{position:absolute;left:calc(48*var(--u));top:calc(151*var(--u));display:flex;align-items:center;gap:calc(20*var(--u));color:#E3C4BF}
+.who b{font:400 calc(47*var(--u))/1 'Pinyon Script',cursive;white-space:nowrap}
+.who>span{font:400 calc(13.5*var(--u))/1.3 'Courier Prime',monospace;letter-spacing:-.02em}
+/* LinkedIn and the resume, top right */
+.top{position:absolute;right:calc(38*var(--u));top:calc(46*var(--u));display:flex;gap:calc(34*var(--u));color:#F1E3DE;font-weight:600;font-size:max(17px,calc(20*var(--u)));line-height:1.2}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.35em}.top a:hover{color:#fff}
+/* each folder is a little wider than the screen, so its edges never show */
+.lay{position:absolute;top:0;bottom:0;left:calc(100vw/1280*-24);width:calc(100vw/1280*1328);--u:calc(100vw/1280*1.0375)}
+.tl small{position:absolute;left:calc(100% + 1em);bottom:.75em;font:400 calc(13*var(--u))/1 'Courier Prime',monospace;letter-spacing:-.02em;opacity:.85}
+@media(min-width:760px){.end{left:calc(62*var(--u));right:calc(130*var(--u))}}
+
+/* ---------- an open folder ---------- */
+.layer{position:fixed;inset:0;z-index:10;color:#332424}
+.dark{position:absolute;inset:0;background:#4B3636}
+.scroller{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;--f:clamp(15px,1.36vw,25px);font-size:var(--f);line-height:1.38;letter-spacing:-.01em;scrollbar-color:#CD9D9D #4B3636;scrollbar-width:thin}
+.group{position:relative;padding-top:calc(212*var(--u));overflow:clip}
+.bar{position:absolute;z-index:4;left:calc(38*var(--u));right:calc(38*var(--u));top:calc(4*var(--u));display:flex;justify-content:space-between;align-items:center;color:#E3C4BF}
+.bar a{display:inline-flex;align-items:center;min-height:min(44px,calc(50*var(--u)));text-decoration:none}.bar a:hover{color:#fff}
+.home{font:400 calc(30*var(--u))/1.2 'Prata',serif}
+.links{display:flex;gap:calc(26*var(--u));font-weight:600;font-size:max(12px,calc(14*var(--u)));letter-spacing:-.04em;text-transform:uppercase}
+.paper{position:absolute;left:0;right:0;height:100%;pointer-events:none}
+.paper img{position:absolute;left:0;top:0;width:100%;height:calc(260*var(--u));display:block}
+.paper{background:linear-gradient(var(--below),var(--below)) 0 calc(255*var(--u))/100% 100% no-repeat}
+.paper a,.paper h1{position:absolute;top:calc(14*var(--u));height:calc(52*var(--u));display:flex;align-items:center;justify-content:center;text-align:center;font:400 calc(25*var(--u))/1.2 'Prata',serif;letter-spacing:-.005em;text-decoration:none;color:#5E3F40;pointer-events:auto;transition:transform .16s cubic-bezier(.3,1.5,.5,1),color .16s}
+.paper a:hover{color:#2B1B1B;transform:translateY(calc(-4*var(--u)))}
+.paper a:active{transform:translateY(calc(2*var(--u)));transition-duration:.06s}
+.paper h1{font-size:calc(33*var(--u));height:calc(74*var(--u));color:#332424;pointer-events:none}.paper h1:focus{outline:none}
+.p1{top:calc(44*var(--u));--below:#DEC1BB}.p2{top:calc(94*var(--u));--below:#CA9C9B}.p3{top:calc(142*var(--u));--below:#ECE7E0}
+
+@media(max-width:759px){.desk,.layer{--u:calc(100vw/390)}.desk{--pitch:172;--first:262}
+.o{display:var(--md,block);left:calc(var(--mx)*var(--u));top:calc(var(--my)*var(--u));width:calc(var(--mw)*var(--u))}
+.pola{--w:var(--mw)!important}
+.tl{left:calc(var(--tm)*var(--u));top:calc(88*var(--u));font-size:calc(18*var(--u))}
+.hit{clip-path:var(--hm)}
+.tape{height:calc(26*var(--u));line-height:calc(26*var(--u));font-size:calc(12*var(--u))}
+.end{top:calc(166*var(--u));left:20px;right:20px}
+.in{padding:10px 22px 60px}
+.hi{display:block;padding:20px 0 34px}
+.frame{width:220px;box-sizing:border-box;padding:12px;margin:14px auto 44px}
+.frame .bd{top:-58px}
+.grid{display:block}
+.two{grid-template-columns:1fr;margin:12px 0 0 34px}
+.gh.sp{margin-top:44px!important}
+.two.sp{margin-top:12px!important;margin-left:0}
+.skills .two{margin-left:0}
+.off{margin-top:0;padding-top:34px}
+.tvrow{margin-top:22px}.tv{width:min(56vw,78vh)}.picks{justify-content:space-between;gap:4px;margin-top:14px;font-size:min(3.35vw,16px)}
+.row{display:block;padding-bottom:34px}
+.rows{margin-top:0}
+.buddy{width:92px}
+/* the empty right side of the quokka's picture tucks behind the television, so it can be bigger */
+.tvrow .buddy{width:22.5vw;margin:0 -6vw 0 0}
+.experience,.volunteering{display:block}.experience .buddy,.volunteering .buddy{margin-bottom:14px}.education .buddy{margin:0}.skills .buddy{margin:10px 0 18px}
+.roles{max-width:none}.role{padding:26px 0}
+.uc{display:block;padding:36px 0 90px}
+.big1{width:230px;margin:0 auto 40px}
+.rose{font-size:42px}}
+
+
+@media(max-width:759px){
+.lay{left:0;width:100%;--u:calc(100vw/390)}
+.word{left:calc(20*var(--u));top:calc(20*var(--u));font-size:calc(57*var(--u))}
+.who{left:calc(22*var(--u));top:calc(88*var(--u));display:block}.who b{display:block;font-size:calc(33*var(--u))}.who>span{display:block;font-size:12.5px;margin-top:2px}.who br,.tl small{display:none}
+.top{left:calc(22*var(--u));right:auto;top:calc(138*var(--u));gap:24px;font-size:16px}
+.scroller{--f:16px}.group{padding-top:calc(176*var(--u))}
+.bar{left:18px;right:18px;top:6px}.bar a{min-height:44px}.home{font-size:22px}.links{gap:16px}
+.paper{background-position:0 calc(255*var(--u))}
+.paper a{top:calc(30*var(--u));height:calc(42*var(--u));font-size:calc(14*var(--u))}.paper h1{top:calc(30*var(--u));height:calc(56*var(--u));font-size:calc(20*var(--u))}.paper h1.long{font-size:calc(15.5*var(--u))}
+.p1{top:calc(28*var(--u))}.p2{top:calc(66*var(--u))}.p3{top:calc(106*var(--u))}
+.in{padding-top:26px;min-height:calc(100vh - 176*var(--u))}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fold:has(.hit:hover),.fold:has(.hit:active),.paper a:hover,.paper a:active{transform:none}}
+
+/* The front page and an open folder each scroll inside themselves with matching scroll bars,
+   so nothing jumps sideways when a folder opens */
+.desk{position:fixed;inset:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-color:#CD9D9D #4B3636;scrollbar-width:thin}
+.desk:focus{outline:none}
+html.is-open .desk{visibility:hidden}
+.fold{will-change:transform}
+.letters{position:relative;display:inline-block}.letters span{display:inline-block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* On wide windows, such as fullscreen, the front page is sized by the window's height so all six folders fit.
+   --h is the sideways unit, which keeps the folders running edge to edge. 1274 is the full height of the stack. */
+@media(min-width:760px) and (min-aspect-ratio:1280/1274){
+.desk{--h:calc(100vw/1280);--u:max(.45px,calc(100vh/1274));--pitch:172}
+.cover{height:calc((var(--first) + var(--pitch)*5 + 170)*var(--u))}
+.lay{--h:calc(100vw/1280*1.0375);--u:calc(max(.45px,100vh/1274)*1.0375)}
+.tl{left:calc(var(--t)*var(--h))}
+.tl small{font-size:max(11px,calc(13*var(--u)))}
+.o{left:calc(var(--x)*var(--h))}
+.tape.o{width:calc(var(--w)*var(--h))}
+.word{left:calc(38*var(--h))}.who{left:calc(40*var(--h))}
+.who>span{font-size:max(11px,calc(13.5*var(--u)))}
+.top{right:calc(38*var(--h));top:calc(34*var(--u));gap:34px}
+.end{top:calc(228*var(--u));left:calc(62*var(--h));right:calc(130*var(--h))}
+.end p{max-width:none}
+}

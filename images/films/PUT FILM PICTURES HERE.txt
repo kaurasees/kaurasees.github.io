@@ -1,0 +1,10 @@
+Save four pictures in this folder with exactly these names:
+
+1. knives-out.jpg
+2. little-women.jpg
+3. superman.jpg
+4. the-great-gatsby.jpg
+
+Wide pictures look best (about 1000 by 780). The edges are trimmed to fit the TV screen.
+.png, .webp and .jpeg work too. Keep the first part of the name the same.
+Then refresh the website. Nothing else needs changing.
