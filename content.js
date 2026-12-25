@@ -18,7 +18,8 @@ const CONTENT = {
     movies: {
       label: "Get to know me",
       heading: "My top 4 favourite movies",
-      text: "I love movies, and I’m always up for a recommendation."
+      text: "I love movies, and I’m always up for a recommendation.",
+      credit: "Film images belong to their respective studios."
     },
     // Each film's picture goes in images/films/ under the name in "picture", for example knives-out.jpg
     films: [
@@ -118,13 +119,13 @@ const CONTENT = {
   volunteering: [
     {
       when: "November 2026 to now",
-      title: "Events team",
+      title: "Events Director",
       place: "No-code Society",
       where: "UNSW, Sydney NSW",
       points: [
-        "Plan and deliver events each term, including workshops, industry sessions and networking",
-        "Coordinate event teams and liaise with industry speakers, sponsors and external partners",
-        "Represent the society at industry events, meeting professionals and exploring developments in AI, no-code and emerging technologies"
+        "Lead and support the events subcommittee alongside a co-director",
+        "Plan and run workshops, industry sessions and networking events with speakers and sponsors",
+        "Represented the society at its AI Engineer Sydney booth, meeting engineers and teams who build AI tools"
       ]
     },
     {

@@ -74,10 +74,11 @@ const roles = (items) => `<div class="roles">${items.map((x) => `<article class=
 
 const PAGES = {
   about: () => `<div class="hi"><div class="frame"><img src="images/portrait.jpg" alt="${safe(CONTENT.name)}, smiling, in glasses"><img class="bd" src="images/pink-clip.webp" alt=""></div>
-      <div class="say"><h2>${safe(about.greeting)} <span>${safe(CONTENT.name)}</span></h2>${about.paragraphs.map((p) => `<p>${safe(p)}</p>`).join('')}<p class="con"><span>linkedin</span>${link(CONTENT.linkedin, CONTENT.linkedin.replace(/\/$/, '').split('/').pop())}</p></div></div>
+      <div class="say"><h2>${safe(about.greeting)} <span>${safe(CONTENT.name)}</span></h2>${about.paragraphs.map((p) => `<p>${safe(p)}</p>`).join('')}<p class="con">${link(CONTENT.linkedin, 'LinkedIn')}</p></div></div>
     <section class="off"><p class="label">${safe(about.movies.label)}</p><h2>${safe(about.movies.heading)}</h2><p class="lead">${safe(about.movies.text)}</p>
       <div class="tvrow">${buddy('tv', 'with a box of popcorn, watching the television')}<button type="button" class="tv" aria-label="Change the film"><span class="scr"><img class="still" alt="" hidden><span class="cap" aria-live="polite"></span></span><img src="images/television.webp" alt=""></button></div>
-      <div class="picks">${about.films.map((f) => `<button type="button">${safe(f.title)}</button>`).join('')}</div></section>`,
+      <div class="picks">${about.films.map((f) => `<button type="button">${safe(f.title)}</button>`).join('')}</div>
+      <p class="credit">${safe(about.movies.credit)}</p></section>`,
   education: () => entries(CONTENT.education) + buddy('graduate', 'in a graduation cap, holding a rolled certificate'),
   projects: () => (CONTENT.projects.length ? entries(CONTENT.projects) : `<div class="uc"><div class="big1">${quokka}</div><div><h2 class="rose">Under<br>construction</h2><p>My first projects are being built. They will be filed here as they are finished.</p></div></div>${tape('wide')}`),
   experience: () => buddy('briefcase', 'in a small tie, carrying a briefcase') + roles(CONTENT.experience),

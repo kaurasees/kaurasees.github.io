@@ -46,7 +46,7 @@ li{list-style:disc;margin-left:4.5mm}li::marker{color:#B07F88}
 // The resume reads the same content.js as the website, so you only change words once.
 const safe = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const dates = (t) => safe(t).replace(' to now', ' – Present').replace(' to ', ' – ');
-const web = (url) => `<a href="${safe(url)}">${safe(url.replace(/^https:\/\/(www\.)?|\/$/g, ''))}</a>`;
+const web = (url) => `<a href="${safe(url)}">${safe(url.replace(/^https:\/\/(www\.)?|\/$/g, '').replace('linkedin', 'LinkedIn'))}</a>`;
 const bullets = (list) => `<ul>${list.map((x) => `<li>${safe(x)}</li>`).join('')}</ul>`;
 const item = (x) => `<div class="item"><div class="top"><h3>${safe(x.title)}</h3><span class="when">${dates(x.when)}</span></div><p class="org">${[x.place, x.where].filter(Boolean).map(safe).join(' | ')}</p>${bullets(x.points)}</div>`;
 const part = (name, inside) => `<section><h2>${name}</h2>${inside}</section>`;
